@@ -1,0 +1,43 @@
+﻿@page "/products"
+@layout ProductLayout
+
+<h3>Products</h3>
+<!-- Task 1
+    <ul>
+    <li>Laptop</li>
+    <li>Smartphone</li>
+    <li>Headphones</li>
+</ul>
+-->
+
+
+
+<div style="display:flex; flex-wrap:wrap;">
+    @foreach (var product in products)
+    {
+        <ProductCard 
+            Image="@product.Image"
+            ProductName="@product.Name"
+            Price="@product.Price"
+            LikesCount="@product.Likes" />
+    }
+</div>
+
+@code {
+    public class Product
+    {
+        public string ?Name { get; set; }
+        public decimal ?Price { get; set; }
+        public int Likes { get; set; }
+        public string ?Image { get; set; }
+    }
+
+    private List<Product> products = new List<Product>
+    {
+        new Product { Name = "Laptop", Price = 150000, Likes = 120, Image = "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Surface-Laptop-Go-3_sandstone_fingerprint:VP5-1842x1036" },
+        new Product { Name = "Mobile", Price = 90000, Likes = 200, Image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyhqoxpNtMZqrt9nB8LjndGVUtEV7CyaZ5-g&s" },
+        new Product { Name = "Headphones", Price = 5000, Likes = 90, Image = "https://cdn.mos.cms.futurecdn.net/HfHmQGiQPPusKpG5EkZifL.jpg" },
+        new Product { Name = "Smart Watch", Price = 15000, Likes = 160, Image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVA2dWYKNX48yQImKwf3CA4h6LODM09CI7PQ&s" },
+        new Product { Name = "Keyboard", Price = 3000, Likes = 70, Image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq_Doo6hSuFdGH2LFYNobXJ1NMPbUVwpFX2Q&s" }
+    };
+}
